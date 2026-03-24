@@ -1,0 +1,598 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- 1. BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- 2. MAIN CONTAINERS --- */
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.tasks-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    opacity: 0; 
+    animation: slideUpFade 0.6s ease-out forwards; 
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 3. HOME PAGE SPECIFICS (Restored) --- */
+.home-container {
+    max-width: 600px;
+    text-align: center;
+}
+
+.home-container h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+.home-container p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 4. AUTH FORMS & INPUTS (Restored) --- */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.auth-links a:hover {
+    color: #ffecd2;
+}
+
+/* --- 5. UNIVERSAL BUTTONS (Restored) --- */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #e73c7e;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #23a6d5;
+}
+
+/* --- 6. APP HEADER & PROFILE (Tasks Dashboard) --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    background: linear-gradient(135deg, #3742fa, #5352ed);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(55, 66, 250, 0.4);
+}
+
+.greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.username {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.header-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.tasks-container h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* --- 7. DATE PICKER & NAVIGATION --- */
+.date-nav-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="date"].date-picker-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 5px 10px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+input[type="date"].date-picker-input:focus,
+input[type="date"].date-picker-input:hover {
+    outline: none;
+    border-color: #3742fa;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(55, 66, 250, 0.3);
+}
+
+/* --- 8. DASHBOARD BUTTONS --- */
+.btn-clear {
+    background: transparent;
+    border: 2px solid #060101;
+    color: #070001;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-clear:hover {
+    background: #050001;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+    transform: scale(1.05);
+}
+
+.btn-small {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.task-table .btn-small {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+
+.task-table .btn-small:hover {
+    background: #ffffff;
+    color: #2f3542;
+    transform: scale(1.1);
+}
+
+.date-nav-form .btn-small {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    height: fit-content;
+    border-radius: 8px;
+    margin-left: 5px;
+}
+
+.date-nav-form .btn-small:hover {
+    background: #ffffff;
+    color: #2f3542;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: transparent;
+    color: #070101;
+    border: 2px solid #070202;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.logout-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.logout-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.btn-del {
+    background: rgba(0, 0, 0, 0.1);
+    color: #ff4757;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-del:hover {
+    background: #ff4757;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* --- 9. ADD TASK FORM --- */
+.add-task-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    align-items: stretch;
+}
+
+.add-task-form input {
+    flex: 1;
+    margin: 0;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 15px 20px;
+    color: rgb(0, 0, 0);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.add-task-form input:focus {
+    outline: none;
+    border-color: #3742fa;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(55, 66, 250, 0.3);
+}
+
+.add-task-btn {
+    margin: 0;
+    min-width: 160px;
+    padding: 0 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3742fa, #5352ed);
+    border: none;
+    color: white;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-task-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(55, 66, 250, 0.4);
+}
+
+/* --- 10. TASK TABLE & LIST --- */
+.task-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 15px;
+}
+
+.task-table th {
+    text-align: left;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    padding: 0 20px 10px 20px;
+}
+
+.task-table th:nth-child(4), .task-table td:nth-child(4),
+.task-table th:nth-child(5), .task-table td:nth-child(5) {
+    text-align: center;
+}
+
+.task-row {
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.task-row:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(10px);
+    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.task-row td {
+    padding: 20px;
+    color: #f1f2f6;
+    vertical-align: middle;
+}
+
+.task-row td:first-child { border-radius: 16px 0 0 16px; }
+.task-row td:last-child { border-radius: 0 16px 16px 0; }
+
+.task-index {
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.inline-edit-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #f1f2f6;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.inline-edit-input:hover { background: rgba(255, 255, 255, 0.08); }
+.inline-edit-input:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #3742fa;
+    box-shadow: 0 0 15px rgba(55, 66, 250, 0.3);
+    cursor: text;
+}
+
+/* Badges */
+.badge {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.badge.pending { background: rgba(255, 165, 2, 0.15); color: #ffa502; border: 1px solid rgba(255, 165, 2, 0.3); }
+.badge.working { background: rgba(55, 66, 250, 0.15); color: #70a1ff; border: 1px solid rgba(55, 66, 250, 0.3); }
+.badge.done { background: rgba(46, 213, 115, 0.15); color: #2ed573; border: 1px solid rgba(46, 213, 115, 0.3); }
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 50px 0;
+}
+.empty-state p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* --- 11. MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .tasks-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .app-header {
+        flex-direction: row; 
+    }
+    
+    .greeting {
+        align-items: flex-start; 
+    }
+    
+    .welcome-text, .logout-btn span {
+        display: none; 
+    }
+    
+    .avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    
+    .username { font-size: 1rem; }
+    
+    .logout-btn { padding: 8px; }
+    
+    .header-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .date-nav-form { width: 100%; }
+    .date-nav-form input[type="date"] { flex-grow: 1; }
+
+    .add-task-form { flex-direction: column; }
+    .add-task-btn { width: 100%; padding: 12px; }
+
+    /* Transform Table into Cards */
+    .task-table, .task-table tbody, .task-table tr, .task-table td {
+        display: block;
+        width: 100%;
+    }
+    .task-table thead { display: none; }
+
+    .task-row {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important;
+    }
+
+    .task-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: right;
+    }
+    .task-row td:last-child { border-bottom: none; }
+
+    .task-row td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .task-title form { width: 60%; }
+    .inline-edit-input { text-align: right; padding: 4px; }
+}

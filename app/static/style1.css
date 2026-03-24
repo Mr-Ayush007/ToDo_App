@@ -1,0 +1,752 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Animated Gradient Background */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Card Container */
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Home Page Specifics */
+.home-container {
+    max-width: 600px;
+    text-align: center;
+}
+
+.home-container h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+.home-container p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Forms & Inputs */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Interactive Buttons */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #e73c7e;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #23a6d5;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.auth-links a:hover {
+    color: #ffecd2;
+}
+
+/* --- Table & Tasks Dashboard Styles --- */
+
+/* Clear Tasks Button */
+/* --- MODERN TASK DASHBOARD STYLES --- */
+
+/* Main Container (Glassmorphism Effect) */
+.tasks-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    
+    /* THE FIX IS THESE TWO LINES: */
+    opacity: 0; /* Force it to start completely hidden */
+    animation: slideUpFade 0.6s ease-out forwards; /* 'forwards' locks it open at the end */
+}
+
+/* Header & Clear Button Area */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.tasks-container h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+.btn-clear {
+    background: transparent;
+    border: 2px solid #060101;
+    color: #070001;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-clear:hover {
+    background: #050001;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+    transform: scale(1.05);
+}
+
+/* Add Task Form */
+.add-task-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    /* 'stretch' forces both the input and the button to be the exact same height */
+    align-items: stretch;
+}
+
+.add-task-form input {
+    flex: 1;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.add-task-form input:focus {
+    outline: none;
+    border-color: #3742fa;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(55, 66, 250, 0.3);
+}
+
+.add-task-btn {
+    margin: 0;
+    min-width: 160px;
+    height: auto; /* Remove any fixed height like 52px */
+    padding: 0 40px;
+    
+    /* Center the text perfectly inside the button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Keep your existing button visuals */
+    background: linear-gradient(135deg, #3742fa, #5352ed);
+    border: none;
+    color: white;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-task-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(55, 66, 250, 0.4);
+}
+
+/* Modern Floating Table */
+.task-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 15px; /* Creates floating rows */
+}
+
+.task-table th {
+    text-align: left;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    padding: 0 20px 10px 20px;
+}
+
+/* Interactive Rows */
+.task-row {
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.task-row:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(10px); /* Slides row to the right on hover */
+    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.task-row td {
+    padding: 20px;
+    color: #f1f2f6;
+    vertical-align: middle;
+}
+
+.task-row td:first-child { border-radius: 16px 0 0 16px; }
+.task-row td:last-child { border-radius: 0 16px 16px 0; }
+
+.task-index {
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Dynamic Status Badges */
+.badge {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* These classes perfectly match your Python backend logic */
+.badge.pending {
+    background: rgba(255, 165, 2, 0.15);
+    color: #ffa502;
+    border: 1px solid rgba(255, 165, 2, 0.3);
+}
+
+.badge.working {
+    background: rgba(55, 66, 250, 0.15);
+    color: #70a1ff;
+    border: 1px solid rgba(55, 66, 250, 0.3);
+}
+
+.badge.done {
+    background: rgba(46, 213, 115, 0.15);
+    color: #2ed573;
+    border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+/* Advance Button */
+.btn-small {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+    background: #ffffff;
+    color: #2f3542;
+    transform: scale(1.1);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.empty-state p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* On-load Animation */
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* Base styling for the button */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between the icon and text */
+  padding: 10px 18px;
+  background-color: transparent;
+  color: #070101; /* A standard red for destructive actions */
+  border: 2px solid #070202;
+  border-radius: 6px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Sizing the SVG icon */
+.logout-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hover effect */
+.logout-btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+/* --- NEW STYLES: Inline Task Editing --- */
+/* Blends in like normal text until you hover or click it */
+.inline-edit-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #f1f2f6; /* Matches your existing table text color */
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.inline-edit-input:hover {
+    background: rgba(255, 255, 255, 0.08); /* Slight highlight on hover */
+}
+
+.inline-edit-input:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.3); /* Darkens slightly when typing */
+    border: 1px solid #3742fa; /* Matches your Add Task button blue */
+    box-shadow: 0 0 15px rgba(55, 66, 250, 0.3); /* Soft blue glow */
+    cursor: text;
+}
+
+
+/* --- NEW STYLES: Delete Button --- */
+/* Styled as a clean, circular icon button */
+.btn-del {
+    background: rgba(0, 0, 0, 0.1); /* Faint red background */
+    color: #ff4757; /* Your exact theme red */
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-del:hover {
+    background: #ff4757;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Red glow */
+    transform: scale(1.1) rotate(90deg); /* Small scaling and spin effect */
+}
+
+
+/* --- OPTIONAL TWEAK: Center the action columns --- */
+/* This ensures your buttons line up perfectly in the center of their columns */
+.task-table th:nth-child(4),
+.task-table td:nth-child(4),
+.task-table th:nth-child(5),
+.task-table td:nth-child(5) {
+    text-align: center;
+}
+
+/* ### 2. The CSS Styling
+
+To make this look perfect with your dark glassmorphism theme, we will use Flexbox to push the profile to the left and the logout button to the right. 
+
+Paste this at the bottom of your `style.css` file:
+
+```css */
+/* --- NEW STYLES: App Header & Profile --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Creates a beautiful circular badge for the user's initial */
+.avatar {
+    background: linear-gradient(135deg, #3742fa, #5352ed);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(55, 66, 250, 0.4);
+}
+
+.greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.username {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* The horizontal line separating the header from the task list */
+.header-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+/* Slightly tweak the logout button to fit the header proportions */
+.app-header .logout-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.app-header .logout-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* --- RESPONSIVE DESIGN (MOBILE & TABLETS) --- */
+/* This code only activates if the screen is 768px wide or smaller */
+
+/* --- PERFECT MOBILE RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    /* --- 1. Fix the Main Container & Form --- */
+    .tasks-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    .add-task-form {
+        flex-direction: column;
+    }
+    .add-task-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* --- 2. Fix the Header (Compact Row) --- */
+    .app-header {
+        flex-direction: row; /* Keep it left-to-right */
+    }
+    .welcome-text {
+        display: none; /* Hide "Welcome back" to save space */
+    }
+    .avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    .username {
+        font-size: 1rem;
+    }
+    .logout-btn span {
+        display: none; /* Hide "Logout" text, show only the SVG icon */
+    }
+    .logout-btn {
+        padding: 8px; /* Shrink the button */
+    }
+
+    /* --- 3. Transform Table into Cards --- */
+    /* Remove table behavior */
+    .task-table, .task-table tbody, .task-table tr, .task-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    /* Hide the top table headers completely */
+    .task-table thead {
+        display: none;
+    }
+
+    /* Style the row to look like a floating card */
+    .task-row {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transform: none !important; /* Disable slide hover effect on mobile */
+    }
+
+    /* Use Flexbox to align the mobile label and the data */
+    .task-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: right;
+    }
+
+    /* Remove border from the last item in the card */
+    .task-row td:last-child {
+        border-bottom: none;
+    }
+
+    /* Create the mobile label using the data-label attribute */
+    .task-row td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    /* Adjust the inline edit input for the card layout */
+    .task-title form {
+        width: 60%; /* Ensure input doesn't overlap the label */
+    }
+    .inline-edit-input {
+        text-align: right;
+        padding: 4px;
+    }
+}
+
+
+/* --- DATE PICKER STYLES --- */
+
+/* Style the date inputs to match your text inputs perfectly */
+input[type="date"].date-picker-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 8px 15px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover & Focus glowing effects */
+input[type="date"].date-picker-input:focus,
+input[type="date"].date-picker-input:hover {
+    outline: none;
+    border-color: #3742fa;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(55, 66, 250, 0.3);
+}
+
+/* Specific styling for the Top Navigation Date Form */
+.date-nav-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-nav-form .btn-small {
+    padding: 8px 20px;
+    font-weight: bold;
+}
+
+/* Specific layout for the Add Task Form Date Picker */
+.add-task-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.task-text-input {
+    flex: 2; /* Takes up most of the space */
+}
+
+.add-task-date {
+    flex: 1; /* Takes up a smaller portion of the space */
+    padding: 15px !important; /* Matches the height of the text input */
+    border-radius: 14px !important;
+}
+
+/* Re-adjust the mobile view to stack the new date picker neatly */
+@media (max-width: 768px) {
+    .header-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .date-nav-form {
+        width: 100%;
+    }
+    
+    .date-nav-form input[type="date"] {
+        flex-grow: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    /* ... your other mobile styles ... */
+    
+    .greeting {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; /* Keeps the text and date picker aligned to the left */
+    }
+}
+
+/* --- BUTTON RESIZING FIXES --- */
+
+/* 1. Shrink the 'Go' button next to the date picker */
+.date-nav-form .btn-small {
+    padding: 5px 12px; /* Significantly reduced from 8px 20px */
+    font-size: 0.85rem; /* Slightly smaller text */
+    height: fit-content; /* Stops it from stretching vertically */
+    border-radius: 8px; /* Tighter corners for a smaller button */
+    margin-left: 5px; /* Adds a tiny gap so it doesn't hug the date input */
+}
+
+/* Also slightly reduce the date input itself so it matches the smaller Go button */
+input[type="date"].date-picker-input {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+}
+
+/* 2. Widen the 'Add Task' button */
+.add-task-btn {
+    padding: 0 50px; /* Increased horizontal padding from 30px to 50px */
+    min-width: 160px; /* Forces a guaranteed minimum width */
+    height: 52px; /* Keeps it perfectly aligned with your text input height */
+}

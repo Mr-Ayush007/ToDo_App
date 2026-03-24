@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container home-container" action="{{url_for('auth.home')}}">
+    <h1>Conquer Your Day.</h1>
+    <p>Organize your tasks, boost your productivity, and track your progress with our beautiful, modern to-do application.</p>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('tasks.register') }}" class="btn">Get Started</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline">I already have an account</a>
+    </div>
+</div>
+{% endblock %}

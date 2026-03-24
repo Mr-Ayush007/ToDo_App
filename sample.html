@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %} All Tasks {% endblock %}
+
+{% block content %}
+<div class="container tasks-container">
+    <div class="header-section">
+        <h2>My Tasks</h2>
+        {% if tasks %}
+        <form method="POST" action="{{ url_for('tasks.clear_tasks') }}">
+            <button type="submit" class="btn-clear">Clear All</button>
+        </form>
+        {% endif %}
+    </div>
+    
+    <form class="add-task-form" action="{{ url_for('tasks.add_task') }}" method="POST">
+        <input type="text" name="title" placeholder="What needs to be done?" required autocomplete="off">
+        <button type="submit" class="btn add-task-btn">Add Task</button>
+    </form>
+
+    {% if tasks %}
+    <table class="task-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Task Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr class="task-row">
+                <td class="task-index">{{ loop.index }}</td> 
+                <td class="task-title">{{ task.title }}</td>
+                <td>
+                    <span class="badge {{ task.status|lower }}">{{ task.status }}</span>
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('tasks.toggle_status', task_id=task.id) }}">
+                        <button class="btn-small" type="submit">Advance ➔</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>You have a clean slate! No tasks yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+
+<form action="{{url_for('auth.logout')}}" method="POST" style="display: inline;">
+  
+  <button type="submit" class="logout-btn">
+    <svg class="logout-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </svg>
+    <span>Logout</span>
+  </button>
+
+</form>
+{% endblock %}
+
+

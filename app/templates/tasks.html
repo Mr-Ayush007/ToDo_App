@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %} All Tasks {% endblock %}
+
+{% block content %}
+<div class="container tasks-container">
+    <header class="app-header">
+        <div class="user-profile">
+            <div class="avatar">{{ session['user'][0]|upper }}</div>
+            
+            <div class="greeting">
+                <span class="welcome-text">Welcome back,</span>
+                <span class="username">{{ session['user'] }}</span>
+                <form method="GET" action="{{ url_for('tasks.view_tasks') }}" class="date-nav-form">
+                    <input type="date" name="selected_date" value="{{ active_date }}" class="date-picker-input">
+                    <button type="submit" class="btn-small">Go</button>
+                </form>
+            </div>
+        </div>
+
+        <form action="{{url_for('auth.logout')}}" method="POST" style="margin: 0;">
+            <button type="submit" class="logout-btn">
+                <svg class="logout-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+            </button>
+        </form>
+    </header>
+    
+    <hr class="header-divider">
+    <div class="header-section">
+        <h2>My Tasks</h2>
+        {% if tasks %}
+        <form method="POST" action="{{ url_for('tasks.clear_tasks') }}">
+            <button type="submit" class="btn-clear">Clear All</button>
+        </form>
+        {% endif %}
+    </div>
+    
+    <form class="add-task-form" action="{{ url_for('tasks.add_task') }}" method="POST">
+        <input type="text" name="title" placeholder="What needs to be done?" required autocomplete="off">
+        <button type="submit" class="btn add-task-btn">Add Task</button>
+    </form>
+
+    {% if tasks %}
+    <div class="table-wrapper">
+    <table class="task-table">
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Task Description</th>
+                <th>Status</th>
+                <th>Action</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% for task in tasks %}
+            <tr class="task-row">
+                <td class="task-index" data-label="Sr. No.">{{ loop.index }}</td> 
+
+                <td class="task-title" data-label="Task Description">                        
+                    <form method="POST" action="{{url_for('tasks.edit_task', task_id=task.id)}}">
+                        <input 
+                            type="text"
+                            name="New_title"
+                            value="{{ task.title }}"
+                            class="inline-edit-input"
+                            aria-label="Edit Task Title"
+                            required
+                        >
+                        <button type="submit" style="display: none;"></button>
+                    </form>
+                </td>
+
+                <td data-label="Status">
+                    <span class="badge {{ task.status|lower }}">{{ task.status }}</span>
+                </td>
+
+                <td data-label="Action">
+                    <form method="POST" action="{{ url_for('tasks.toggle_status', task_id=task.id) }}">
+                        <button class="btn-small" type="submit">Perform ➔</button>
+                    </form>
+                </td>
+
+                <td data-label="Delete">
+                    <form action="{{url_for('tasks.delete_task', task_id=task.id)}}" method="POST">
+                        <button class="btn-del" type="submit" aria-label="Delete Task">&#10006;</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody> 
+    </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>You have a clean slate! No tasks yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

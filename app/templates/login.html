@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title  %} login page {% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Welcome Back</h2>
+    <form action="{{ url_for('auth.login') }}" method="POST">
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Enter username" required autocomplete="off" minlength="5" maxlength="15" pattern="[a-zA-Z0-9]{5,15}">
+        </div>
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+    
+    <div class="auth-links">
+        <p>Don't have an account? <a href="{{ url_for('tasks.register') }}">Sign up here</a>.</p>
+    </div>
+</div>
+{% endblock %}
